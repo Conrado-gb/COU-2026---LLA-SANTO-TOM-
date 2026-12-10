@@ -485,6 +485,60 @@ body:not(.m-cmp) #perfDock{display:none}
 .ptab tr.sep th{background:#f3f1f8;font-size:12px;color:#4b2a73;padding-top:7px}
 @media (max-width:900px){.pdGrid{grid-template-columns:1fr}#perfDock #perfil .pgrid{grid-template-columns:1fr}}
 #suModal .acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}#suModal .acc .ck{margin-right:auto;font-size:13px}
+/* v33: celular, maqueta a pantalla completa */
+.mvBtn,.mvPleg,.mvC{display:none}
+@media(max-width:760px){
+ #bSU{font-size:0;min-width:40px;padding:0 10px}#bSU::before{content:"⇩ .dae";font-size:13px;font-weight:700}
+ .mvBtn{display:flex;align-items:center;gap:6px;position:absolute;z-index:31;background:#fffffff2;border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 16px #1c1b2224;color:#4b2a73;font:600 13px/1 inherit;padding:9px 13px;cursor:pointer}
+ #mvInfo{top:8px;left:8px;width:36px;height:36px;padding:0;justify-content:center;font:700 italic 17px/1 Georgia,serif}
+ #mvVista{right:8px;bottom:62px}
+ body:not(.m-evo):not(.m-cmp):not(.m-pos) #mvVista{display:none}
+ body:not(.m-evo) #mvInfo{display:none}
+ /* explicación: oculta salvo que se toque (i) */
+ body.m-evo #evoCard{display:none}
+ body.mvInfo.m-evo #evoCard{display:block;position:absolute;left:8px;right:8px;top:52px;bottom:auto;width:auto;max-height:calc(100% - 130px);overflow:auto;z-index:40;padding:12px 14px}
+ #evoCard .anio{font-size:28px!important}#evoCard p{font-size:13.5px!important}
+ /* «Mirar desde»: hoja inferior al tocar el botón */
+ #vpanel{display:none!important}
+ body.mvPv #vpanel{display:block!important;left:8px;right:8px;bottom:62px;top:auto;width:auto;max-height:70%;overflow:auto;z-index:40}
+ /* referencias del comparador: chips chicos arriba */
+ #ccEt .etqc{top:8px!important;bottom:auto!important;padding:5px 9px;font-size:12px;border-radius:999px;max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #ccEt .etqc.izq{left:52px!important;font-size:0;max-width:none}#ccEt .etqc.izq i{width:14px;height:10px}#ccEt .etqc.izq .mvC{display:inline;font-size:12px}
+ #ccEt .etqc i,#cmpEt .etqc i{width:14px;height:10px;margin-right:5px}
+ #cmpEt .etqc{top:8px;padding:5px 9px;font-size:12px;border-radius:999px;max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.m-cmp #cmpEt .etqc:first-child{left:52px!important}
+ #ccEt .cmpDiv span,#cmpEt .cmpDiv span{width:32px;height:32px;left:-17px;margin-top:-16px}
+ /* barras inferiores compactas */
+ .barra{bottom:8px;padding:5px;gap:4px;border-radius:10px}.barra .lab{display:none}.segp button{padding:6px 7px;font-size:12px}
+ #evoBar{left:8px;right:auto;max-width:calc(100% - 16px)}
+ body.m-evo #mvVista{bottom:8px}
+ body.m-evo #evoBar{right:auto;left:8px;width:auto;max-width:calc(100% - 140px);overflow-x:auto;flex-wrap:nowrap}
+ #planBar{bottom:56px;left:8px;right:8px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}#planBar select{max-width:140px;font-size:12px}#planBar input[type=range]{width:90px!important}
+ body.m-evo:has(#planBar:not([hidden])) #mvVista{bottom:104px}
+ #planLey{position:absolute;left:0;right:0;bottom:calc(100% + 4px);background:#fff;border-radius:8px;padding:4px 8px;font-size:10.5px}
+ #atrib{left:8px;font-size:8.5px;bottom:1px}
+ /* perfil urbano: botón chico y hoja completa al abrir */
+ #perfDock{left:8px;right:auto;bottom:8px}
+ #perfTog{padding:8px 11px;font-size:13px}
+ body.m-cmp #mvVista{bottom:8px}
+ body.pdOn #perfDock .pdCuerpo{position:fixed;left:0;right:0;top:52px;bottom:0;max-height:none;border-radius:0;margin:0;z-index:45;padding:10px 12px 70px}
+ body.pdOn #perfTog{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:46}
+ .pdCab{gap:6px 10px}.pdCab .ck{font-size:12px}.pdT b{font-size:14px}
+ #perfDock #perfil .pcab{gap:6px 10px;font-size:13px}#perfDock #perfil .pcab select{max-width:100%}
+ #perfDock #perfil .plat{display:none}
+ /* pestañas 2, 3 y 4: panel plegable */
+ .mvPleg{display:block;position:absolute;top:8px;right:10px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:18px;color:#4b2a73;cursor:pointer}
+ .lado .cab{position:relative;padding-right:52px}
+ body.mvLado .lado{height:62px;overflow:hidden}
+ body.mvLado.m-arm #vista,body.mvLado.m-vec #vista,body.mvLado.m-pos #vista{bottom:62px}
+ body.m-pos #mvVista{bottom:8px}
+ #evoBar .segp,#planBar .segp{flex-wrap:nowrap}#evoBar .segp button{padding:6px 6px;font-size:11.5px;white-space:nowrap}#planBar .segp button{white-space:nowrap;padding:6px 7px;font-size:11.5px}
+ #planBar{gap:6px;padding:5px 6px}#planBar #planHoraT{font-size:13px}
+ body.pdOn #mvVista{display:none}
+ #evoBar .lab{display:inline;font-size:12px;font-weight:700;color:#4b2a73;padding-left:4px}
+ /* rótulos y ayudas que tapan */
+ #tip{max-width:calc(100vw - 24px)!important}
+}
 </style>
 <section id="tabla">
   <h2>Tabla de parámetros por distrito</h2>
@@ -2565,6 +2619,27 @@ function parcelasHoy(){ if(!CC.hoyG||CC.hoyG.userData.parc) return; const P=[]; 
 function sinCalles(){ if(CIU&&CIU.vias) CIU.vias.lbl.forEach(sp=>{sp.visible=false; sp.material.opacity=0}); if(CC.hoyG&&!CC.hoyG.userData.sinCalles){CC.hoyG.traverse(o=>{if(o.isSprite&&o.userData&&o.userData.pri!=null) o.visible=false}); CC.hoyG.userData.sinCalles=true}}
 {const _pv=pasoVias; pasoVias=function(n,d){_pv(n,d); sinCalles()}}
 {const _rm=renderMain; renderMain=function(){ if(CC.on&&MODO==="evo"){EVO_B=1; parcelasHoy(); sinCalles(); if(CC.hoyG&&CC.hoyG.userData.parc){const dd=cam.position.distanceTo(ctl.target); CC.hoyG.userData.parc.material.opacity=dd>9000?0.18:dd>4000?0.32:0.55}} _rm()}}
+
+/* ===== v33 · celular: la maqueta a pantalla completa; explicación, «Mirar desde», referencias y paneles plegados ===== */
+const MV=matchMedia("(max-width:760px)");
+{const mk=(id,html,lbl)=>{const b=document.createElement("button"); b.id=id; b.className="mvBtn"; b.type="button"; b.innerHTML=html; b.setAttribute("aria-label",lbl); vista.appendChild(b); return b};
+ const B=document.body, bi=mk("mvInfo","i","Mostrar u ocultar la explicación"), bv=mk("mvVista","<span aria-hidden='true'>◉</span> <b id='mvVistaT'>Ciudad 3D</b> <span aria-hidden='true'>▴</span>","Elegir desde dónde mirar");
+ const cerrar=()=>{B.classList.remove("mvInfo","mvPv"); bi.setAttribute("aria-expanded","false"); bv.setAttribute("aria-expanded","false")};
+ bi.onclick=()=>{const on=!B.classList.contains("mvInfo"); cerrar(); B.classList.toggle("mvInfo",on); bi.setAttribute("aria-expanded",String(on))};
+ bv.onclick=()=>{const on=!B.classList.contains("mvPv"); cerrar(); B.classList.toggle("mvPv",on); bv.setAttribute("aria-expanded",String(on))};
+ vista.addEventListener("pointerdown",e=>{ if(!MV.matches||e.target.closest("#evoCard,#vpanel,.mvBtn,#perfDock,.barra,#suModal")) return; cerrar()},true);
+ gid("vpanel").addEventListener("click",e=>{ if(MV.matches&&e.target.closest("[data-pv]")) setTimeout(cerrar,180)});
+ addEventListener("keydown",e=>{if(e.key==="Escape") cerrar()});
+ {const _m=marcarPV; marcarPV=function(){_m(); const k=MODO==="cmp"&&PV==="ciudad"?"manzana":PV, t=(PVS.find(([q])=>q===k)||[0,"Vista"])[1]; gid("mvVistaT").textContent=t}}
+ // paneles de las pestañas 2, 3 y 4: se pliegan para ver la maqueta entera
+ document.querySelectorAll(".lado .cab").forEach(c=>{const b=document.createElement("button"); b.className="mvPleg"; b.type="button"; b.setAttribute("aria-label","Plegar o desplegar el panel"); b.textContent="⌄";
+   b.onclick=()=>{const on=B.classList.toggle("mvLado"); document.querySelectorAll(".mvPleg").forEach(x=>{x.textContent=on?"⌃":"⌄"; x.setAttribute("aria-expanded",String(!on))})}; c.appendChild(b)});
+ // las referencias del comparador se acortan en el celular
+ {const _e=ccEtq; ccEtq=function(){_e(); const a=document.querySelector("#ccEt .izq"); if(a&&!a.querySelector(".mvC")) a.insertAdjacentHTML("beforeend",'<span class="mvC">Hoy</span>')}}
+ // textos cortos en las barras del celular
+ if(MV.matches){ const pe=gid("planEne"); if(pe) pe.textContent="Energía solar"; const lb=document.querySelector("#evoBar .lab"); if(lb) lb.textContent="COU";
+   document.querySelectorAll("#nivBtns [data-niv]").forEach(b=>{b.textContent=b.textContent.replace("COU al ","")}) }
+}
 
 function tam(){const w=vista.clientWidth,h=vista.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;aplicarShift()}
 new ResizeObserver(tam).observe(vista); tam();
